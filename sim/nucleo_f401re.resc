@@ -1,0 +1,16 @@
+using sysbus
+
+mach create "nucleo_f401re"
+machine LoadPlatformDescription $ORIGIN/nucleo_f401re.repl
+
+# Attach UART2 (Nucleo ST-LINK VCP) to a simulated terminal window
+showAnalyzer usart2
+
+macro reset
+"""
+    sysbus LoadELF $bin
+"""
+runMacro $reset
+
+# Expose GDB server on port 3333 for VS Code debugging
+machine StartGdbServer 3333

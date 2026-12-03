@@ -1,0 +1,8 @@
+using "/home/dave/.ac6-zazu/renode/platforms/cpus/stm32f4.repl"
+
+// STM32F401RE memory sizes: 512 KB Flash, 96 KB SRAM
+sram:
+    size: 0x00018000
+
+flash:
+    size: 0x00080000
